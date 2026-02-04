@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found - StacklyPay</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #0077b6;
+            --secondary-color: #00b4d8;
+            --accent-color: #ff6b6b;
+            --purple-color: #9d4edd;
+            --gradient-primary: linear-gradient(135deg, #0077b6 0%, #00b4d8 100%);
+            --gradient-accent: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            --gradient-purple: linear-gradient(135deg, #9d4edd 0%, #c77dff 100%);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Background Elements */
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 20s infinite linear;
+        }
+        
+        .circle-1 {
+            width: 300px;
+            height: 300px;
+            top: -150px;
+            left: -150px;
+            animation-delay: 0s;
+        }
+        
+        .circle-2 {
+            width: 200px;
+            height: 200px;
+            bottom: -100px;
+            right: -100px;
+            animation-delay: -5s;
+        }
+        
+        .circle-3 {
+            width: 150px;
+            height: 150px;
+            top: 30%;
+            right: 10%;
+            animation-delay: -10s;
+        }
+        
+        .circle-4 {
+            width: 100px;
+            height: 100px;
+            bottom: 20%;
+            left: 10%;
+            animation-delay: -15s;
+        }
+        
+        /* Floating Icons */
+        .floating-icon {
+            position: absolute;
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.2);
+            animation: float-icon 15s infinite ease-in-out;
+        }
+        
+        .icon-1 { top: 20%; left: 15%; animation-delay: 0s; }
+        .icon-2 { top: 60%; right: 20%; animation-delay: -3s; }
+        .icon-3 { bottom: 30%; left: 20%; animation-delay: -6s; }
+        .icon-4 { top: 40%; right: 15%; animation-delay: -9s; }
+        .icon-5 { bottom: 15%; right: 30%; animation-delay: -12s; }
+        
+        /* Main Container */
+        .container {
+            max-width: 800px;
+            z-index: 10;
+            position: relative;
+            animation: fadeInUp 1s ease;
+        }
+        
+        /* Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .logo-icon i {
+            font-size: 28px;
+            color: white;
+        }
+        
+        .logo-text {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ffffff, #e0f7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Error Code */
+        .error-code {
+            font-size: 180px;
+            font-weight: 900;
+            line-height: 1;
+            margin: 30px 0;
+            background: linear-gradient(45deg, #ffffff, #ff6b6b, #9d4edd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .error-code::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 5px;
+            background: var(--gradient-accent);
+            border-radius: 5px;
+            animation: pulseLine 2s infinite;
+        }
+        
+        /* Error Message */
+        .error-title {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .error-subtitle {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        /* Lost Illustration */
+        .lost-illustration {
+            width: 300px;
+            height: 200px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+        
+        .map-icon {
+            position: absolute;
+            font-size: 60px;
+            color: rgba(255, 255, 255, 0.3);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: rotate 20s infinite linear;
+        }
+        
+        .location-icon {
+            position: absolute;
+            font-size: 30px;
+            color: var(--accent-color);
+            animation: bounce 2s infinite;
+        }
+        
+        .location-1 { top: 20%; left: 30%; animation-delay: 0s; }
+        .location-2 { top: 60%; right: 25%; animation-delay: 0.5s; }
+        .location-3 { bottom: 30%; left: 40%; animation-delay: 1s; }
+        
+        .search-beam {
+            position: absolute;
+            width: 100px;
+            height: 3px;
+            background: var(--gradient-primary);
+            top: 50%;
+            left: 50%;
+            transform-origin: left center;
+            animation: search 4s infinite;
+            border-radius: 3px;
+            box-shadow: 0 0 10px rgba(0, 180, 216, 0.5);
+        }
+        
+        /* Back to Home Button - PRIMARY FOCUS */
+        .home-button-container {
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .home-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            color: var(--primary-color);
+            padding: 20px 40px;
+            border-radius: 50px;
+            font-size: 22px;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            animation: pulseGlow 2s infinite;
+            min-width: 300px;
+            justify-content: center;
+        }
+        
+        .home-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 119, 182, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+        
+        .home-button:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .home-button:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            background: white;
+        }
+        
+        .home-button:active {
+            transform: translateY(-5px) scale(1.02);
+        }
+        
+        .home-button-icon {
+            font-size: 24px;
+        }
+        
+        .button-label {
+            font-size: 16px;
+            opacity: 0.8;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+        
+        /* Alternative Options */
+        .alternative-options {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .alternative-options h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .option-links {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .option-link {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .option-link:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+        }
+        
+        /* Stats */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ffffff, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Footer */
+        .footer {
+            margin-top: 60px;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(0) rotate(360deg);
+                opacity: 0.5;
+            }
+        }
+        
+        @keyframes float-icon {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulseLine {
+            0%, 100% {
+                width: 200px;
+                opacity: 0.7;
+            }
+            50% {
+                width: 250px;
+                opacity: 1;
+            }
+        }
+        
+        @keyframes rotate {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+        
+        @keyframes search {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg);
+                opacity: 0.5;
+            }
+            25% {
+                transform: translate(-50%, -50%) rotate(90deg);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(-50%, -50%) rotate(180deg);
+                opacity: 0.5;
+            }
+            75% {
+                transform: translate(-50%, -50%) rotate(270deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg);
+                opacity: 0.5;
+            }
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            }
+            50% {
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(255, 255, 255, 0.3);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .error-code {
+                font-size: 120px;
+            }
+            
+            .error-title {
+                font-size: 32px;
+            }
+            
+            .error-subtitle {
+                font-size: 18px;
+            }
+            
+            .home-button {
+                padding: 18px 30px;
+                font-size: 20px;
+                min-width: 250px;
+            }
+            
+            .stats {
+                gap: 30px;
+            }
+            
+            .stat-number {
+                font-size: 28px;
+            }
+            
+            .lost-illustration {
+                width: 250px;
+                height: 150px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .error-code {
+                font-size: 80px;
+            }
+            
+            .error-title {
+                font-size: 24px;
+            }
+            
+            .error-subtitle {
+                font-size: 16px;
+            }
+            
+            .logo-text {
+                font-size: 24px;
+            }
+            
+            .logo-icon {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .home-button {
+                padding: 16px 25px;
+                font-size: 18px;
+                min-width: 200px;
+            }
+            
+            .option-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .option-link {
+                width: 100%;
+                max-width: 200px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-circle circle-1"></div>
+    <div class="bg-circle circle-2"></div>
+    <div class="bg-circle circle-3"></div>
+    <div class="bg-circle circle-4"></div>
+    
+    <!-- Floating Icons -->
+    <div class="floating-icon icon-1"><i class="fas fa-coins"></i></div>
+    <div class="floating-icon icon-2"><i class="fas fa-wallet"></i></div>
+    <div class="floating-icon icon-3"><i class="fas fa-credit-card"></i></div>
+    <div class="floating-icon icon-4"><i class="fas fa-shield-alt"></i></div>
+    <div class="floating-icon icon-5"><i class="fas fa-chart-line"></i></div>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Logo -->
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <div class="logo-text">StacklyPay</div>
+        </div>
+        
+        <!-- Error Code -->
+        <div class="error-code">404</div>
+        
+        <!-- Error Message -->
+        <h1 class="error-title">Oops! Page Lost in Digital Space</h1>
+        <p class="error-subtitle">
+            The page you're looking for seems to have wandered off into the digital ether. 
+            Don't worry - let's get you back to familiar territory.
+        </p>
+        
+        <!-- Lost Illustration -->
+        <div class="lost-illustration">
+            <div class="map-icon">
+                <i class="fas fa-map"></i>
+            </div>
+            <div class="location-icon location-1">
+                <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="location-icon location-2">
+                <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="location-icon location-3">
+                <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="search-beam"></div>
+        </div>
+        
+        <!-- PRIMARY ACTION: Back to Home Button -->
+        <div class="home-button-container">
+            <a href="index.html" class="home-button" id="backToHomeBtn">
+                <i class="fas fa-home home-button-icon"></i>
+                <span>Back to Home</span>
+            </a>
+            <div class="button-label">Click to return to StacklyPay dashboard</div>
+        </div>
+        
+        <!-- Alternative Options -->
+        <div class="alternative-options">
+            <h3><i class="fas fa-route"></i> Other Options</h3>
+            <div class="option-links">
+                <a href="#" class="option-link" id="goBackBtn">
+                    <i class="fas fa-arrow-left"></i> Go Back
+                </a>
+                <a href="#" class="option-link" id="contactSupportBtn">
+                    <i class="fas fa-headset"></i> Contact Support
+                </a>
+                <a href="#" class="option-link" id="reportProblemBtn">
+                    <i class="fas fa-bug"></i> Report Problem
+                </a>
+            </div>
+        </div>
+        
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">99.9%</div>
+                <div class="stat-label">Uptime</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">10M+</div>
+                <div class="stat-label">Users</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">₹500Cr+</div>
+                <div class="stat-label">Processed</div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2024 StacklyPay. All payments are secure and encrypted.</p>
+            <p>Error Code: 404 | Session ID: SLP-404-<span id="sessionId">0000</span></p>
+        </div>
+    </div>
+
+    <script>
+        // Generate random session ID
+        document.getElementById('sessionId').textContent = Math.floor(Math.random() * 9000) + 1000;
+        
+        // Back to Home Button - Primary Action
+        document.getElementById('backToHomeBtn').addEventListener('click', function(e) {
+            // Prevent default to add animation first
+            e.preventDefault();
+            
+            // Add click animation
+            this.style.transform = 'scale(0.95)';
+            this.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.2)';
+            
+            // Show loading message
+            showToast('Returning to StacklyPay Home...', 800);
+            
+            // Navigate to index.html after delay
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1000);
+        });
+        
+        // Go Back Button
+        document.getElementById('goBackBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            showToast('Going back...', 1000);
+            
+            setTimeout(() => {
+                if (window.history.length > 1) {
+                    window.history.back();
+                } else {
+                    // If no history, go to homepage
+                    showToast('No previous page, going to homepage...', 1500);
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1600);
+                }
+            }, 1200);
+        });
+        
+        // Contact Support Button
+        document.getElementById('contactSupportBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            showToast('Opening support options...', 1000);
+            
+            setTimeout(() => {
+                // Create support modal
+                const modal = document.createElement('div');
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0,0,0,0.8);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 10000;
+                    backdrop-filter: blur(10px);
+                    animation: fadeIn 0.3s ease;
+                `;
+                
+                modal.innerHTML = `
+                    <div style="
+                        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                        padding: 40px;
+                        border-radius: 20px;
+                        max-width: 500px;
+                        width: 90%;
+                        text-align: center;
+                        color: white;
+                        animation: fadeInUp 0.5s ease;
+                    ">
+                        <h3 style="margin-bottom: 20px; font-size: 24px;">
+                            <i class="fas fa-headset"></i> Contact Support
+                        </h3>
+                        <p style="margin-bottom: 30px; opacity: 0.9;">
+                            Need help? Our support team is available 24/7.
+                        </p>
+                        <div style="display: flex; flex-direction: column; gap: 15px;">
+                            <a href="tel:+911234567890" style="
+                                background: white;
+                                color: #667eea;
+                                border: none;
+                                padding: 15px;
+                                border-radius: 10px;
+                                font-weight: 600;
+                                cursor: pointer;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                gap: 10px;
+                                text-decoration: none;
+                            ">
+                                <i class="fas fa-phone"></i> Call: +91 123 456 7890
+                            </a>
+                            <a href="mailto:support@stacklypay.com" style="
+                                background: rgba(255,255,255,0.2);
+                                color: white;
+                                border: 2px solid rgba(255,255,255,0.3);
+                                padding: 15px;
+                                border-radius: 10px;
+                                font-weight: 600;
+                                cursor: pointer;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                gap: 10px;
+                                text-decoration: none;
+                            ">
+                                <i class="fas fa-envelope"></i> Email: support@stacklypay.com
+                            </a>
+                            <button onclick="this.parentElement.parentElement.parentElement.remove()" style="
+                                background: transparent;
+                                color: white;
+                                border: 2px solid rgba(255,255,255,0.3);
+                                padding: 15px;
+                                border-radius: 10px;
+                                font-weight: 600;
+                                cursor: pointer;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                gap: 10px;
+                                margin-top: 10px;
+                            ">
+                                <i class="fas fa-times"></i> Close
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                
+                // Add fadeIn animation
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes fadeIn {
+                        from { opacity: 0; }
+                        to { opacity: 1; }
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                // Remove modal when clicking outside
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.remove();
+                        style.remove();
+                    }
+                });
+            }, 1200);
+        });
+        
+        // Report Problem Button
+        document.getElementById('reportProblemBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            showToast('Opening problem report form...', 1000);
+            
+            setTimeout(() => {
+                // Create report modal
+                const modal = document.createElement('div');
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0,0,0,0.8);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 10000;
+                    backdrop-filter: blur(10px);
+                `;
+                
+                modal.innerHTML = `
+                    <div style="
+                        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                        padding: 40px;
+                        border-radius: 20px;
+                        max-width: 500px;
+                        width: 90%;
+                        text-align: center;
+                        color: white;
+                    ">
+                        <h3 style="margin-bottom: 20px; font-size: 24px;">
+                            <i class="fas fa-bug"></i> Report a Problem
+                        </h3>
+                        <p style="margin-bottom: 20px; opacity: 0.9;">
+                            Help us improve by reporting this issue.
+                        </p>
+                        <div style="display: flex; flex-direction: column; gap: 15px;">
+                            <textarea placeholder="Describe the issue..." style="
+                                width: 100%;
+                                padding: 15px;
+                                border-radius: 10px;
+                                border: none;
+                                background: rgba(255,255,255,0.1);
+                                color: white;
+                                font-family: 'Poppins', sans-serif;
+                                resize: vertical;
+                                min-height: 100px;
+                                border: 2px solid rgba(255,255,255,0.2);
+                            "></textarea>
+                            <button onclick="this.parentElement.parentElement.parentElement.remove()" style="
+                                background: white;
+                                color: #667eea;
+                                border: none;
+                                padding: 15px;
+                                border-radius: 10px;
+                                font-weight: 600;
+                                cursor: pointer;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                gap: 10px;
+                            ">
+                                <i class="fas fa-paper-plane"></i> Submit Report
+                            </button>
+                            <button onclick="this.parentElement.parentElement.parentElement.remove()" style="
+                                background: transparent;
+                                color: white;
+                                border: 2px solid rgba(255,255,255,0.3);
+                                padding: 15px;
+                                border-radius: 10px;
+                                font-weight: 600;
+                                cursor: pointer;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                gap: 10px;
+                            ">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                
+                // Remove modal when clicking outside
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.remove();
+                    }
+                });
+            }, 1200);
+        });
+        
+        // Function to show toast notification
+        function showToast(message, duration = 2000) {
+            const toast = document.createElement('div');
+            toast.textContent = message;
+            toast.style.cssText = `
+                position: fixed;
+                top: 100px;
+                left: 50%;
+                transform: translateX(-50%) translateY(-20px);
+                background: linear-gradient(135deg, #0077b6, #00b4d8);
+                color: white;
+                padding: 15px 25px;
+                border-radius: 15px;
+                z-index: 9999;
+                font-weight: 600;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                opacity: 0;
+                transition: all 0.3s ease;
+                max-width: 80%;
+                text-align: center;
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Animate in
+            setTimeout(() => {
+                toast.style.opacity = '1';
+                toast.style.transform = 'translateX(-50%) translateY(0)';
+            }, 10);
+            
+            // Remove after delay
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-50%) translateY(-20px)';
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, duration);
+        }
+        
+        // Add ripple effect to home button
+        document.getElementById('backToHomeBtn').addEventListener('click', function(e) {
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+            
+            const ripple = document.createElement('span');
+            ripple.style.cssText = `
+                position: absolute;
+                border-radius: 50%;
+                background: rgba(0, 119, 182, 0.3);
+                transform: scale(0);
+                animation: ripple 0.6s linear;
+                width: ${size}px;
+                height: ${size}px;
+                top: ${y}px;
+                left: ${x}px;
+                pointer-events: none;
+                z-index: 1;
+            `;
+            
+            this.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        });
+        
+        // Add ripple animation
+        const rippleStyle = document.createElement('style');
+        rippleStyle.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(rippleStyle);
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Enter key triggers Back to Home
+            if (e.key === 'Enter') {
+                document.getElementById('backToHomeBtn').click();
+            }
+            // Escape key closes any open modals
+            if (e.key === 'Escape') {
+                const modals = document.querySelectorAll('[style*="position: fixed; top: 0; left: 0; width: 100%"]');
+                modals.forEach(modal => modal.remove());
+            }
+            // 1 = Back to Home, 2 = Go Back, 3 = Support, 4 = Report
+            if (e.key === '1') document.getElementById('backToHomeBtn').click();
+            if (e.key === '2') document.getElementById('goBackBtn').click();
+            if (e.key === '3') document.getElementById('contactSupportBtn').click();
+            if (e.key === '4') document.getElementById('reportProblemBtn').click();
+        });
+        
+        // Animate stats on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach((stat, index) => {
+                setTimeout(() => {
+                    stat.style.animation = 'fadeInUp 0.5s ease';
+                }, index * 200 + 1000);
+            });
+            
+            // Auto-focus on home button after load
+            setTimeout(() => {
+                const homeBtn = document.getElementById('backToHomeBtn');
+                homeBtn.focus();
+            }, 500);
+        });
+        
+        // Interactive background
+        document.addEventListener('mousemove', function(e) {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            document.querySelectorAll('.bg-circle').forEach((circle, index) => {
+                const speed = (index + 1) * 0.5;
+                circle.style.transform = `translate(${x * speed * 10}px, ${y * speed * 10}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
